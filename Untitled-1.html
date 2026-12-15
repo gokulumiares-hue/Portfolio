@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Login System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background: white;
+            padding: 30px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 98%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background-color: gray;
+            cursor: not-allowed;
+        }
+
+        #error {
+            color: red;
+            margin-top: 10px;
+        }
+
+        #success {
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h2>Login Form</h2>
+
+        <form onsubmit="login(event)">
+
+            <label>Username</label>
+            <input type="text" id="username"
+                   placeholder="Enter username" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter password" required>
+
+            <button type="submit" id="loginBtn">
+                Login
+            </button>
+
+        </form>
+
+        <p id="error"></p>
+        <p id="success"></p>
+        <p id="attempts">Attempts left: 3</p>
+
+    </div>
+
+    <script>
+
+        // Sample valid credentials
+        const validUsername = "admin";
+        const validPassword = "12345";
+
+        // Login attempts
+        let attempts = 0;
+        const maxAttempts = 3;
+
+        function login(event) {
+
+            event.preventDefault();
+
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            let error = document.getElementById("error");
+            let success = document.getElementById("success");
+            let attemptsDisplay = document.getElementById("attempts");
+            let loginBtn = document.getElementById("loginBtn");
+
+            error.textContent = "";
+            success.textContent = "";
+
+            // Check username and password
+            if (username === validUsername &&
+                password === validPassword) {
+
+                success.textContent = "Login successful!";
+
+                loginBtn.disabled = true;
+
+            } else {
+
+                attempts++;
+
+                error.textContent = "Invalid credential";
+
+                let remaining = maxAttempts - attempts;
+
+                attemptsDisplay.textContent =
+                    "Attempts left: " + remaining;
+
+                // Disable after 3 failed attempts
+                if (attempts >= maxAttempts) {
+
+                    error.textContent =
+                        "Maximum attempts reached! Login disabled.";
+
+                    loginBtn.disabled = true;
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
